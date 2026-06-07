@@ -1,0 +1,13 @@
+services:
+  weather-bot:
+    image: postgres:16
+    container_name: weather-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - weather_bot_data:/var/lib/postgresql/data
+
+volumes:
+  weather_bot_data:
